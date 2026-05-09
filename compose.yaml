@@ -1,0 +1,23 @@
+services:
+  nvim:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        USER_UID: ${USER_UID:-1000}
+        USER_GID: ${USER_GID:-1000}
+    image: ubuntu24-neovim
+    container_name: ubuntu24-neovim
+    user: "${USER_UID:-1000}:${USER_GID:-1000}"
+    working_dir: /workspace
+    environment:
+      HOME: /home/nvim
+    volumes:
+      - .:/workspace
+      - ./dotfiles/.config/nvim:/home/nvim/.config/nvim
+      - ./dotfiles/.local/share/nvim:/home/nvim/.local/share/nvim
+      - ./dotfiles/.local/state/nvim:/home/nvim/.local/state/nvim
+      - ./dotfiles/.cache/nvim:/home/nvim/.cache/nvim
+    stdin_open: true
+    tty: true
+    

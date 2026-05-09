@@ -1,0 +1,23 @@
+# Local environment
+.env
+
+# Codex/agent runtime metadata
+.agents/
+.codex/
+
+# OS/editor noise
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Neovim runtime data mounted into the container
+dotfiles/.cache/nvim/*
+!dotfiles/.cache/nvim/.gitkeep
+
+dotfiles/.local/share/nvim/*
+!dotfiles/.local/share/nvim/.gitkeep
+
+dotfiles/.local/state/nvim/*
+!dotfiles/.local/state/nvim/.gitkeep
+
